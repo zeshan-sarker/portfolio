@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zeshan Sarker | Web Developer &amp; CS Student Portfolio</title>
+    
+    <!-- Google Font: Hind Siliguri -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Hind Siliguri"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: '#3a86ff',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Blogger-Compatible Custom Styles & 2026 Premium Animations -->
+    <style type="text/css">
+        :root {
+            --primary: #3a86ff;
+            --primary-glow: rgba(58, 134, 255, 0.45);
+            --accent: #8338ec;
+        }
+
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism Surfaces */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            box-shadow: 0 12px 40px -10px rgba(15, 23, 42, 0.08);
+        }
+
+        .dark .glass-card {
+            background: rgba(15, 23, 42, 0.62);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.55);
+        }
+
+        /* Gradient Text & Buttons */
+        .text-gradient {
+            background: linear-gradient(135deg, #3a86ff 0%, #60a5fa 45%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-gradient {
+            background: linear-gradient(135deg, #3a86ff 0%, #2563eb 50%, #7c3aed 100%);
+            background-size: 200% auto;
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 10px 25px -5px var(--primary-glow);
+        }
+
+        .btn-gradient:hover {
+            background-position: right center;
+            transform: translateY(-3px);
+            box-shadow: 0 16px 32px -4px var(--primary-glow);
+        }
+
+        /* Floating Ambient Animations */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-14px) rotate(1.5deg); }
+        }
+
+        @keyframes floatReverse {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(12px); }
+        }
+
+        .animate-float {
+            animation: floatSlow 6s ease-in-out infinite;
+        }
+
+        .animate-float-delay {
+            animation: floatReverse 7s ease-in-out infinite;
+        }
+
+        /* Typing Cursor */
+        .typing-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.1em;
+            background-color: #3a86ff;
+            margin-left: 4px;
+            vertical-align: middle;
+            animation: blinkCursor 0.8s infinite;
+        }
+
+        @keyframes blinkCursor {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        /* Project Image Smooth Top-to-Bottom Scroll Effect on Hover */
+        .project-scroll-frame {
+            position: relative;
+            height: 270px;
+            overflow: hidden;
+            border-radius: 1.25rem;
+        }
+
+        .project-scroll-img {
+            width: 100%;
+            height: 165%;
+            object-fit: cover;
+            object-position: top center;
+            transform: translateY(0%);
+            transition: transform 3.2s cubic-bezier(0.25, 1, 0.5, 1);
+            will-change: transform;
+        }
+
+        .project-card:hover .project-scroll-img {
+            transform: translateY(-38%);
+        }
+
+        /* Scroll Reveal Utility */
+        .reveal {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 dark:bg-[#060913] dark:text-slate-100 transition-colors duration-300 selection:bg-[#3a86ff] selection:text-white">
+
+    <!-- Parallax Ambient Glow Orbs -->
+    <div id="parallax-bg" class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div data-speed="0.18" class="parallax-orb absolute -top-24 -left-24 w-[480px] h-[480px] rounded-full bg-[#3a86ff]/20 dark:bg-[#3a86ff]/15 blur-[120px]"></div>
+        <div data-speed="-0.14" class="parallax-orb absolute top-1/3 -right-24 w-[420px] h-[420px] rounded-full bg-purple-600/15 dark:bg-purple-600/15 blur-[130px]"></div>
+        <div data-speed="0.12" class="parallax-orb absolute -bottom-24 left-1/3 w-[500px] h-[500px] rounded-full bg-cyan-500/15 dark:bg-[#3a86ff]/10 blur-[130px]"></div>
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#3a86ff0a_1px,transparent_1px),linear-gradient(to_bottom,#3a86ff0a_1px,transparent_1px)] bg-[size:36px_36px]"></div>
+    </div>
+
+    <!-- Toast Notification (Replaces alert()) -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="glass-card px-5 py-3.5 rounded-2xl flex items-center gap-3 border border-[#3a86ff]/40">
+            <i class="fa-solid fa-circle-check text-[#3a86ff] text-lg"></i>
+            <span id="toast-msg" class="text-sm font-semibold">Copied to clipboard!</span>
+        </div>
+    </div>
+
+    <!-- Project Case Study Modal -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md opacity-0 transition-opacity duration-300">
+        <div id="project-modal-box" class="glass-card rounded-3xl max-w-2xl w-full overflow-hidden transform scale-95 transition-transform duration-300">
+            <div class="relative h-64 sm:h-72 bg-slate-900">
+                <img id="modal-img" src="" alt="Project Preview" class="w-full h-full object-cover">
+                <button onclick="closeModal()" aria-label="Close" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-slate-950/70 hover:bg-[#3a86ff] text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <span id="modal-tag" class="absolute bottom-4 left-6 px-4 py-1 rounded-full text-xs font-bold bg-[#3a86ff] text-white shadow-lg">Category</span>
+            </div>
+            <div class="p-6 sm:p-8">
+                <h3 id="modal-title" class="text-2xl font-bold text-slate-900 dark:text-white mb-2">Project Title</h3>
+                <p id="modal-desc" class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed mb-5"></p>
+                <div class="mb-6">
+                    <h4 class="text-xs font-bold uppercase tracking-widest text-[#3a86ff] mb-3">Key Engineering Highlights</h4>
+                    <ul id="modal-list" class="space-y-2 text-sm text-slate-700 dark:text-slate-300"></ul>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-200/60 dark:border-slate-800">
+                    <div id="modal-stack" class="flex flex-wrap gap-2"></div>
+                    <a href="https://github.com/zeshan-sarker" target="_blank" rel="noopener noreferrer" class="btn-gradient px-5 py-2.5 rounded-xl text-white text-sm font-semibold inline-flex items-center gap-2">
+                        <i class="fa-brands fa-github"></i> View Repository
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Glassmorphic Sticky Navbar -->
+    <header class="fixed top-0 inset-x-0 z-40 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-3">
+            <div class="glass-card rounded-2xl px-4 sm:px-6 h-16 flex items-center justify-between">
+                <!-- Brand -->
+                <a href="#home" class="flex items-center gap-2.5 group">
+                    <span class="w-9 h-9 rounded-xl btn-gradient text-white font-bold flex items-center justify-center text-lg">Z</span>
+                    <span class="font-bold text-lg tracking-tight text-slate-900 dark:text-white">Zeshan<span class="text-[#3a86ff]">.</span></span>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center gap-1">
+                    <a href="#home" class="nav-link px-4 py-1.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-[#3a86ff] transition">Home</a>
+                    <a href="#about" class="nav-link px-4 py-1.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-[#3a86ff] transition">About</a>
+                    <a href="#education" class="nav-link px-4 py-1.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-[#3a86ff] transition">Education</a>
+                    <a href="#skills" class="nav-link px-4 py-1.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-[#3a86ff] transition">Skills</a>
+                    <a href="#projects" class="nav-link px-4 py-1.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-[#3a86ff] transition">Projects</a>
+                    <a href="#contact" class="nav-link px-4 py-1.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-[#3a86ff] transition">Contact</a>
+                </nav>
+
+                <!-- Controls -->
+                <div class="flex items-center gap-2">
+                    <button id="theme-btn" aria-label="Toggle Theme" class="w-10 h-10 rounded-xl bg-slate-200/70 dark:bg-slate-800/80 hover:bg-[#3a86ff] hover:text-white text-slate-700 dark:text-slate-200 flex items-center justify-center transition">
+                        <i id="theme-icon" class="fa-solid fa-sun text-sm"></i>
+                    </button>
+                    <a href="#contact" class="hidden sm:inline-flex btn-gradient px-4 py-2 rounded-xl text-white text-xs font-bold tracking-wide">
+                        Hire Me
+                    </a>
+                    <button id="mobile-btn" aria-label="Toggle Menu" class="md:hidden w-10 h-10 rounded-xl bg-slate-200/70 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 flex items-center justify-center">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Dropdown -->
+            <div id="mobile-menu" class="hidden md:hidden glass-card rounded-2xl mt-2 p-3 space-y-1">
+                <a href="#home" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-[#3a86ff]/10 hover:text-[#3a86ff]">Home</a>
+                <a href="#about" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-[#3a86ff]/10 hover:text-[#3a86ff]">About Me</a>
+                <a href="#education" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-[#3a86ff]/10 hover:text-[#3a86ff]">Education</a>
+                <a href="#skills" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-[#3a86ff]/10 hover:text-[#3a86ff]">Skills</a>
+                <a href="#projects" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-[#3a86ff]/10 hover:text-[#3a86ff]">Projects</a>
+                <a href="#contact" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold hover:bg-[#3a86ff]/10 hover:text-[#3a86ff]">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. FULLSCREEN PARALLAX HERO SECTION -->
+        <section id="home" class="min-h-screen flex items-center pt-28 pb-16 relative">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 w-full">
+                <div class="flex flex-col-reverse lg:flex-row items-center justify-between gap-12">
+                    
+                    <!-- Left Intro Content -->
+                    <div class="w-full lg:w-3/5 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-xs font-semibold text-[#3a86ff] mb-6">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                            <span>Available for Web Projects &amp; Internships</span>
+                        </div>
+
+                        <h1 class="text-4xl sm:text-6xl lg:text-[64px] font-bold tracking-tight leading-[1.1] text-slate-900 dark:text-white mb-4">
+                            Hi, I'm <span class="text-gradient">Zeshan Sarker</span>
+                        </h1>
+
+                        <!-- Typing / Rotating Role Text -->
+                        <div class="text-xl sm:text-2xl lg:text-3xl font-semibold text-slate-700 dark:text-slate-200 mb-5 h-9">
+                            <span>I am a </span>
+                            <span id="typed-role" class="text-[#3a86ff]"></span><span class="typing-cursor"></span>
+                        </div>
+
+                        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-8">
+                            A dedicated student at <strong class="text-slate-900 dark:text-white">CCN University</strong> (5th Semester) crafting modern, responsive web experiences and solving complex programming problems with C, Python, HTML, CSS &amp; JavaScript.
+                        </p>
+
+                        <!-- CTA Buttons -->
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 mb-9">
+                            <a href="#projects" class="btn-gradient px-7 py-3.5 rounded-2xl text-white font-semibold text-base inline-flex items-center gap-2.5">
+                                <span>Explore My Work</span>
+                                <i class="fa-solid fa-arrow-right text-sm"></i>
+                            </a>
+                            <a href="#contact" class="glass-card px-7 py-3.5 rounded-2xl font-semibold text-base text-slate-800 dark:text-white hover:border-[#3a86ff] transition inline-flex items-center gap-2.5">
+                                <i class="fa-solid fa-paper-plane text-[#3a86ff]"></i>
+                                <span>Contact Me</span>
+                            </a>
+                        </div>
+
+                        <!-- Social Media Icons -->
+                        <div class="flex items-center justify-center lg:justify-start gap-3">
+                            <a href="https://github.com/zeshan-sarker" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="glass-card w-11 h-11 rounded-xl flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-[#3a86ff] hover:text-white transition transform hover:-translate-y-1">
+                                <i class="fa-brands fa-github text-lg"></i>
+                            </a>
+                            <a href="https://www.facebook.com/share/1JUxfqV2k4/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="glass-card w-11 h-11 rounded-xl flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-[#3a86ff] hover:text-white transition transform hover:-translate-y-1">
+                                <i class="fa-brands fa-facebook-f text-lg"></i>
+                            </a>
+                            <a href="mailto:zeshansarker5@gmail.com" aria-label="Email" class="glass-card w-11 h-11 rounded-xl flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-[#3a86ff] hover:text-white transition transform hover:-translate-y-1">
+                                <i class="fa-solid fa-envelope text-lg"></i>
+                            </a>
+                            <a href="tel:01571760757" aria-label="Phone" class="glass-card w-11 h-11 rounded-xl flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-[#3a86ff] hover:text-white transition transform hover:-translate-y-1">
+                                <i class="fa-solid fa-phone text-lg"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Floating Profile Card -->
+                    <div class="w-full lg:w-2/5 flex justify-center">
+                        <div class="relative animate-float">
+                            <div class="absolute -inset-3 rounded-[2.25rem] bg-gradient-to-tr from-[#3a86ff] via-purple-500 to-cyan-400 opacity-35 blur-xl"></div>
+                            <div class="relative glass-card p-3 rounded-[2rem]">
+                                <div class="w-64 h-64 sm:w-80 sm:h-80 rounded-[1.5rem] overflow-hidden bg-slate-900">
+                                    <img 
+                                        src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh_G-_nKrhhQ6tC-95zG9x8HMUlRHNjlSUMGKhsP19r3hB0SOfsp8gxdYPld6_lICDQuOIQb8h0T6toPgvLFL36huCzJhwzPD1zLbBTxc9G5oOSpzg-xOj_n-HLC1ls67hTQQnW1x68XDdzuQemM4owNRGPYI0oF4rT9PMZleXEw81MQoWqcaQJapumC2id/s320/IMG-20261112-WA0007.jpg" 
+                                        alt="Zeshan Sarker"
+                                        onerror="this.onerror=null; this.src='https://placehold.co/400x400/0f172a/3a86ff?text=Zeshan+Sarker';"
+                                        class="w-full h-full object-cover"
+                                    >
+                                </div>
+                            </div>
+
+                            <!-- Floating Glass Badge 1 -->
+                            <div class="hidden sm:flex items-center gap-3 glass-card px-4 py-2.5 rounded-2xl absolute -bottom-5 -left-6 animate-float-delay">
+                                <div class="w-9 h-9 rounded-xl bg-[#3a86ff]/20 text-[#3a86ff] flex items-center justify-center">
+                                    <i class="fa-solid fa-code"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-bold text-slate-900 dark:text-white">Web Developer</div>
+                                    <div class="text-[11px] text-slate-500 dark:text-slate-400">Frontend &amp; Logic</div>
+                                </div>
+                            </div>
+
+                            <!-- Floating Glass Badge 2 -->
+                            <div class="hidden sm:flex items-center gap-2 glass-card px-4 py-2 rounded-2xl absolute -top-4 -right-4">
+                                <i class="fa-solid fa-graduation-cap text-[#3a86ff]"></i>
+                                <span class="text-xs font-bold text-slate-900 dark:text-white">CCN University</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ABOUT ME SECTION -->
+        <section id="about" class="reveal py-20 sm:py-28">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="text-[#3a86ff] font-bold text-xs uppercase tracking-[0.2em]">Who I Am</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">About <span class="text-gradient">Me</span></h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                    <div class="lg:col-span-7 glass-card rounded-3xl p-7 sm:p-10 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-4">
+                                Driven Student &amp; Passionate Web Developer
+                            </h3>
+                            <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                                Hello! I am <strong class="text-slate-900 dark:text-white">Zeshan Sarker</strong>, an undergraduate student currently studying in the <strong class="text-[#3a86ff]">5th semester at CCN University</strong>. I am deeply enthusiastic about modern web technologies, UI/UX engineering, and structured software development.
+                            </p>
+                            <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+                                With strong analytical foundations in <strong class="text-slate-900 dark:text-white">C</strong> and <strong class="text-slate-900 dark:text-white">Python</strong>, I love transforming ideas into responsive, interactive web applications using HTML, CSS, and JavaScript.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6 border-t border-slate-200/60 dark:border-slate-800">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-[#3a86ff]/15 text-[#3a86ff] flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-university"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-slate-500 dark:text-slate-400 block">University</span>
+                                    <span class="text-sm font-bold text-slate-900 dark:text-white">CCN University (5th Sem)</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-[#3a86ff]/15 text-[#3a86ff] flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-laptop-code"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-slate-500 dark:text-slate-400 block">Core Interest</span>
+                                    <span class="text-sm font-bold text-slate-900 dark:text-white">Web Development</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-[#3a86ff]/15 text-[#3a86ff] flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div class="truncate">
+                                    <span class="text-xs text-slate-500 dark:text-slate-400 block">Email</span>
+                                    <span class="text-sm font-bold text-slate-900 dark:text-white truncate block">zeshansarker5@gmail.com</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-[#3a86ff]/15 text-[#3a86ff] flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-slate-500 dark:text-slate-400 block">Phone</span>
+                                    <span class="text-sm font-bold text-slate-900 dark:text-white">01571760757</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 flex flex-col gap-6">
+                        <div class="glass-card rounded-3xl p-7 flex-1 flex flex-col justify-center border-l-4 border-l-[#3a86ff]">
+                            <div class="w-12 h-12 rounded-2xl btn-gradient text-white flex items-center justify-center text-xl mb-4">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Modern Frontend Craft</h4>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                Designing fluid, glassmorphic, and accessible interfaces that deliver seamless experiences across every screen size.
+                            </p>
+                        </div>
+
+                        <div class="glass-card rounded-3xl p-7 flex-1 flex flex-col justify-center border-l-4 border-l-purple-500">
+                            <div class="w-12 h-12 rounded-2xl bg-purple-600/15 text-purple-500 flex items-center justify-center text-xl mb-4">
+                                <i class="fa-solid fa-microchip"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Algorithmic Foundation</h4>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                                Building reliable software systems and lab solutions backed by clean logic in C and Python.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. EDUCATION SECTION -->
+        <section id="education" class="reveal py-20 sm:py-28">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="text-[#3a86ff] font-bold text-xs uppercase tracking-[0.2em]">Academic Journey</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">My <span class="text-gradient">Education</span></h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- University -->
+                    <div class="glass-card rounded-3xl p-7 relative overflow-hidden group hover:-translate-y-1.5 transition duration-300">
+                        <div class="w-12 h-12 rounded-2xl btn-gradient text-white flex items-center justify-center text-lg mb-5">
+                            <i class="fa-solid fa-university"></i>
+                        </div>
+                        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-[#3a86ff]/15 text-[#3a86ff] mb-3">
+                            Currently Studying • 5th Semester
+                        </span>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">CCN University</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Pursuing undergraduate studies with a strong focus on web development, programming, and software engineering.
+                        </p>
+                    </div>
+
+                    <!-- HSC -->
+                    <div class="glass-card rounded-3xl p-7 relative overflow-hidden group hover:-translate-y-1.5 transition duration-300">
+                        <div class="w-12 h-12 rounded-2xl bg-[#3a86ff]/15 text-[#3a86ff] flex items-center justify-center text-lg mb-5">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300">HSC • 2023</span>
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-500">GPA: 4.17</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Cumilla Residential College</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Completed Higher Secondary Certificate examination in 2023 with strong academic standing.
+                        </p>
+                    </div>
+
+                    <!-- SSC -->
+                    <div class="glass-card rounded-3xl p-7 relative overflow-hidden group hover:-translate-y-1.5 transition duration-300">
+                        <div class="w-12 h-12 rounded-2xl bg-[#3a86ff]/15 text-[#3a86ff] flex items-center justify-center text-lg mb-5">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300">SSC • Batch 2021</span>
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-500">GPA: 5.00</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Cumilla High School</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Graduated in Batch 2021 achieving a perfect GPA of 5.00 in Secondary School Certificate.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. SKILLS SECTION -->
+        <section id="skills" class="reveal py-20 sm:py-28">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="text-[#3a86ff] font-bold text-xs uppercase tracking-[0.2em]">Technical Arsenal</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">Skills &amp; <span class="text-gradient">Technologies</span></h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Core Languages -->
+                    <div class="glass-card rounded-3xl p-7 sm:p-9">
+                        <div class="flex items-center gap-3.5 mb-7">
+                            <div class="w-11 h-11 rounded-2xl btn-gradient text-white flex items-center justify-center">
+                                <i class="fa-solid fa-terminal"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white">Programming Languages</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Core logic &amp; problem solving</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-6">
+                            <div>
+                                <div class="flex justify-between text-sm font-bold mb-2">
+                                    <span class="flex items-center gap-2"><i class="fa-solid fa-c text-[#3a86ff]"></i> C Programming</span>
+                                    <span class="text-[#3a86ff]">85%</span>
+                                </div>
+                                <div class="h-2.5 w-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                                    <div class="h-full rounded-full btn-gradient" style="width: 85%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-sm font-bold mb-2">
+                                    <span class="flex items-center gap-2"><i class="fa-brands fa-python text-[#3a86ff]"></i> Python</span>
+                                    <span class="text-[#3a86ff]">80%</span>
+                                </div>
+                                <div class="h-2.5 w-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                                    <div class="h-full rounded-full btn-gradient" style="width: 80%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Web & Tools -->
+                    <div class="glass-card rounded-3xl p-7 sm:p-9">
+                        <div class="flex items-center gap-3.5 mb-7">
+                            <div class="w-11 h-11 rounded-2xl bg-[#3a86ff]/15 text-[#3a86ff] flex items-center justify-center">
+                                <i class="fa-solid fa-code"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white">Web Development &amp; Soft Skills</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Frontend &amp; workflow tools</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-3">
+                            <span class="px-4 py-2.5 rounded-2xl bg-slate-100/80 dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-700/60 text-sm font-semibold flex items-center gap-2 hover:border-[#3a86ff] transition">
+                                <i class="fa-brands fa-html5 text-orange-500"></i> HTML5
+                            </span>
+                            <span class="px-4 py-2.5 rounded-2xl bg-slate-100/80 dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-700/60 text-sm font-semibold flex items-center gap-2 hover:border-[#3a86ff] transition">
+                                <i class="fa-brands fa-css3-alt text-[#3a86ff]"></i> CSS3
+                            </span>
+                            <span class="px-4 py-2.5 rounded-2xl bg-slate-100/80 dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-700/60 text-sm font-semibold flex items-center gap-2 hover:border-[#3a86ff] transition">
+                                <i class="fa-brands fa-js text-yellow-400"></i> JavaScript
+                            </span>
+                            <span class="px-4 py-2.5 rounded-2xl bg-slate-100/80 dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-700/60 text-sm font-semibold flex items-center gap-2 hover:border-[#3a86ff] transition">
+                                <i class="fa-brands fa-git-alt text-red-500"></i> Git &amp; GitHub
+                            </span>
+                            <span class="px-4 py-2.5 rounded-2xl bg-slate-100/80 dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-700/60 text-sm font-semibold flex items-center gap-2 hover:border-[#3a86ff] transition">
+                                <i class="fa-solid fa-lightbulb text-amber-400"></i> Problem Solving
+                            </span>
+                            <span class="px-4 py-2.5 rounded-2xl bg-slate-100/80 dark:bg-slate-800/80 border border-slate-200/60 dark:border-slate-700/60 text-sm font-semibold flex items-center gap-2 hover:border-[#3a86ff] transition">
+                                <i class="fa-solid fa-users text-emerald-400"></i> Teamwork
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. PORTFOLIO / PROJECTS SECTION (With Top-to-Bottom Image Hover Scroll) -->
+        <section id="projects" class="reveal py-20 sm:py-28">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="text-[#3a86ff] font-bold text-xs uppercase tracking-[0.2em]">Featured Work</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">Recent <span class="text-gradient">Projects</span></h2>
+                    <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-3">
+                        Hover over any project preview to smoothly scroll through the interface design.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Project 1: Festive Eid -->
+                    <article class="project-card glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between group hover:border-[#3a86ff]/60 transition duration-300">
+                        <div>
+                            <!-- Smooth Top-to-Bottom Scroll Image Container -->
+                            <div class="project-scroll-frame bg-slate-900 mb-6 shadow-inner">
+                                <img 
+                                    src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjF7hp6qOkR-qoUTOpq3zkI7FYcoRKUIBjCuPidxrtHNaoMSeBrShY-OEhfhiObsh6wW2iecBH7K4t7J3rUwid64XgdqczY3vQ7Nzgj4ASX2jBS64FbFkxPCCnbXO2rhyphenhyphenn_wee9VmYYn-ygqHOdkSPVAu22G9OH6kRYdrUqwNDYgCyObKXiQUN-MRBFOaMY/s320/WhatsApp%20Image%202026-11-26%20at%2011.15.00%20AM.jpeg" 
+                                    alt="Festive Eid"
+                                    onerror="this.onerror=null; this.src='https://placehold.co/600x800/0f172a/3a86ff?text=Festive+Eid';"
+                                    class="project-scroll-img"
+                                >
+                                <div class="absolute top-3 left-3">
+                                    <span class="px-3.5 py-1 rounded-full text-xs font-bold bg-[#3a86ff] text-white shadow-md">Web Design</span>
+                                </div>
+                                <div class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-slate-950/75 backdrop-blur-md text-[11px] text-white font-medium flex items-center gap-1.5">
+                                    <i class="fa-solid fa-computer-mouse text-[#3a86ff]"></i> Hover to scroll
+                                </div>
+                            </div>
+
+                            <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-[#3a86ff] transition">Festive Eid</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-5">
+                                A modern celebratory web application designed for sharing interactive Eid greetings, event highlights, and responsive festive cards across mobile and desktop devices.
+                            </p>
+                        </div>
+
+                        <div>
+                            <div class="flex flex-wrap gap-2 mb-5">
+                                <span class="px-3 py-1 rounded-lg text-xs font-bold bg-[#3a86ff]/10 text-[#3a86ff]">HTML5</span>
+                                <span class="px-3 py-1 rounded-lg text-xs font-bold bg-[#3a86ff]/10 text-[#3a86ff]">CSS3</span>
+                                <span class="px-3 py-1 rounded-lg text-xs font-bold bg-[#3a86ff]/10 text-[#3a86ff]">JavaScript</span>
+                            </div>
+
+                            <div class="flex items-center justify-between pt-4 border-t border-slate-200/60 dark:border-slate-800">
+                                <button onclick="openModal('festive')" class="text-sm font-bold text-slate-800 dark:text-white hover:text-[#3a86ff] transition inline-flex items-center gap-1.5">
+                                    <i class="fa-solid fa-eye text-[#3a86ff]"></i> Project Details
+                                </button>
+                                <a href="https://github.com/zeshan-sarker" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-[#3a86ff] hover:underline inline-flex items-center gap-1.5">
+                                    <span>GitHub</span> <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 2: Smart Attendance Management System -->
+                    <article class="project-card glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between group hover:border-[#3a86ff]/60 transition duration-300">
+                        <div>
+                            <!-- Smooth Top-to-Bottom Scroll Image Container -->
+                            <div class="project-scroll-frame bg-slate-900 mb-6 shadow-inner">
+                                <img 
+                                    src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhILtv5TVbrOYYqX3TK4TvB-PkiSEfAb105RRZ0YbkQ6EDKkor3lJ6Dy1VVhv_eSpm4qSEu0-KNEysNARvntookhOi48FO1Uf_-Dps8HvH1LDmUCqUVo7Me4IUiIGzSF4WRr9zm2tIOUCRSQUBxfuSb8FUG4TNSxqBnFbwBHFhCljxPzY9CbfTtX3xLN4Zy/s320/WhatsApp%20Image%202026-11-26%20at%2011.15.00%20AM.jpeg" 
+                                    alt="Smart Attendance Management System"
+                                    onerror="this.onerror=null; this.src='https://placehold.co/600x800/0f172a/3a86ff?text=Smart+Attendance+System';"
+                                    class="project-scroll-img"
+                                >
+                                <div class="absolute top-3 left-3">
+                                    <span class="px-3.5 py-1 rounded-full text-xs font-bold bg-purple-600 text-white shadow-md">System Software</span>
+                                </div>
+                                <div class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-slate-950/75 backdrop-blur-md text-[11px] text-white font-medium flex items-center gap-1.5">
+                                    <i class="fa-solid fa-computer-mouse text-[#3a86ff]"></i> Hover to scroll
+                                </div>
+                            </div>
+
+                            <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-[#3a86ff] transition">Smart Attendance Management System</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-5">
+                                An automated academic attendance management system engineered to streamline daily student roll calls, compute attendance percentages accurately, and generate organized records.
+                            </p>
+                        </div>
+
+                        <div>
+                            <div class="flex flex-wrap gap-2 mb-5">
+                                <span class="px-3 py-1 rounded-lg text-xs font-bold bg-[#3a86ff]/10 text-[#3a86ff]">Python</span>
+                                <span class="px-3 py-1 rounded-lg text-xs font-bold bg-[#3a86ff]/10 text-[#3a86ff]">C Programming</span>
+                                <span class="px-3 py-1 rounded-lg text-xs font-bold bg-[#3a86ff]/10 text-[#3a86ff]">Web UI</span>
+                            </div>
+
+                            <div class="flex items-center justify-between pt-4 border-t border-slate-200/60 dark:border-slate-800">
+                                <button onclick="openModal('attendance')" class="text-sm font-bold text-slate-800 dark:text-white hover:text-[#3a86ff] transition inline-flex items-center gap-1.5">
+                                    <i class="fa-solid fa-eye text-[#3a86ff]"></i> Project Details
+                                </button>
+                                <a href="https://github.com/zeshan-sarker" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-[#3a86ff] hover:underline inline-flex items-center gap-1.5">
+                                    <span>GitHub</span> <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. CONTACT SECTION -->
+        <section id="contact" class="reveal py-20 sm:py-28">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="text-[#3a86ff] font-bold text-xs uppercase tracking-[0.2em]">Let's Connect</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2">Get In <span class="text-gradient">Touch</span></h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- Contact Cards -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="glass-card rounded-2xl p-5 flex items-center justify-between">
+                            <div class="flex items-center gap-4 overflow-hidden">
+                                <div class="w-12 h-12 rounded-2xl btn-gradient text-white flex items-center justify-center shrink-0 text-lg">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div class="truncate">
+                                    <span class="text-xs text-slate-500 dark:text-slate-400 block">Email Address</span>
+                                    <a href="mailto:zeshansarker5@gmail.com" class="font-bold text-slate-900 dark:text-white hover:text-[#3a86ff] truncate block">
+                                        zeshansarker5@gmail.com
+                                    </a>
+                                </div>
+                            </div>
+                            <button onclick="copyValue('zeshansarker5@gmail.com', 'Email address copied!')" aria-label="Copy Email" class="w-10 h-10 rounded-xl bg-slate-200/70 dark:bg-slate-800 hover:bg-[#3a86ff] hover:text-white flex items-center justify-center transition shrink-0 ml-2">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                        </div>
+
+                        <div class="glass-card rounded-2xl p-5 flex items-center justify-between">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-2xl bg-[#3a86ff]/15 text-[#3a86ff] flex items-center justify-center shrink-0 text-lg">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-slate-500 dark:text-slate-400 block">Phone / WhatsApp</span>
+                                    <a href="tel:01571760757" class="font-bold text-slate-900 dark:text-white hover:text-[#3a86ff]">
+                                        01571760757
+                                    </a>
+                                </div>
+                            </div>
+                            <button onclick="copyValue('01571760757', 'Phone number copied!')" aria-label="Copy Phone" class="w-10 h-10 rounded-xl bg-slate-200/70 dark:bg-slate-800 hover:bg-[#3a86ff] hover:text-white flex items-center justify-center transition shrink-0 ml-2">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                        </div>
+
+                        <div class="glass-card rounded-2xl p-6">
+                            <h3 class="font-bold text-slate-900 dark:text-white mb-4">Social Profiles</h3>
+                            <div class="grid grid-cols-2 gap-3">
+                                <a href="https://github.com/zeshan-sarker" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm flex items-center justify-center gap-2 transition">
+                                    <i class="fa-brands fa-github text-lg"></i> GitHub
+                                </a>
+                                <a href="https://www.facebook.com/share/1JUxfqV2k4/" target="_blank" rel="noopener noreferrer" class="btn-gradient py-3 px-4 rounded-xl text-white font-bold text-sm flex items-center justify-center gap-2">
+                                    <i class="fa-brands fa-facebook-f text-lg"></i> Facebook
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="lg:col-span-7 glass-card rounded-3xl p-7 sm:p-9">
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-5">Send a Direct Message</h3>
+                        <form id="contact-form" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="name" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Your Name</label>
+                                    <input type="text" id="name" required placeholder="Enter your name" class="w-full px-4 py-3 rounded-xl bg-white/70 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 focus:border-[#3a86ff] outline-none transition">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Your Email</label>
+                                    <input type="email" id="email" required placeholder="Enter your email" class="w-full px-4 py-3 rounded-xl bg-white/70 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 focus:border-[#3a86ff] outline-none transition">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="message" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Message</label>
+                                <textarea id="message" rows="4" required placeholder="Write your message here..." class="w-full px-4 py-3 rounded-xl bg-white/70 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 focus:border-[#3a86ff] outline-none transition"></textarea>
+                            </div>
+                            <button type="submit" class="btn-gradient px-8 py-3.5 rounded-2xl text-white font-bold inline-flex items-center gap-2">
+                                <span>Send Message</span>
+                                <i class="fa-solid fa-paper-plane text-xs"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-slate-200/60 dark:border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-sm text-slate-600 dark:text-slate-400">
+                &copy; <span id="year"></span> <strong class="text-slate-900 dark:text-white">Zeshan Sarker</strong>. All Rights Reserved.
+            </p>
+            <div class="flex items-center gap-4 text-slate-500 dark:text-slate-400">
+                <a href="https://github.com/zeshan-sarker" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="hover:text-[#3a86ff] transition"><i class="fa-brands fa-github text-lg"></i></a>
+                <a href="https://www.facebook.com/share/1JUxfqV2k4/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="hover:text-[#3a86ff] transition"><i class="fa-brands fa-facebook text-lg"></i></a>
+                <a href="mailto:zeshansarker5@gmail.com" aria-label="Email" class="hover:text-[#3a86ff] transition"><i class="fa-solid fa-envelope text-lg"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive JavaScript (Blogger-Safe) -->
+    <script type="text/javascript">
+        // Project Data
+        const projectsData = {
+            festive: {
+                title: 'Festive Eid',
+                tag: 'Web Application',
+                img: 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjF7hp6qOkR-qoUTOpq3zkI7FYcoRKUIBjCuPidxrtHNaoMSeBrShY-OEhfhiObsh6wW2iecBH7K4t7J3rUwid64XgdqczY3vQ7Nzgj4ASX2jBS64FbFkxPCCnbXO2rhyphenhyphenn_wee9VmYYn-ygqHOdkSPVAu22G9OH6kRYdrUqwNDYgCyObKXiQUN-MRBFOaMY/s320/WhatsApp%20Image%202026-11-26%20at%2011.15.00%20AM.jpeg',
+                desc: 'A vibrant, responsive web project designed for Eid celebrations, featuring interactive greeting cards, festive event schedules, and modern glassmorphic visual styling.',
+                list: [
+                    'Mobile-first responsive layout built with semantic HTML5 and CSS3.',
+                    'Interactive greeting message generator using vanilla JavaScript.',
+                    'Smooth transitions and clean visual hierarchy.'
+                ],
+                stack: ['HTML5', 'CSS3', 'JavaScript']
+            },
+            attendance: {
+                title: 'Smart Attendance Management System',
+                tag: 'Management System',
+                img: 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhILtv5TVbrOYYqX3TK4TvB-PkiSEfAb105RRZ0YbkQ6EDKkor3lJ6Dy1VVhv_eSpm4qSEu0-KNEysNARvntookhOi48FO1Uf_-Dps8HvH1LDmUCqUVo7Me4IUiIGzSF4WRr9zm2tIOUCRSQUBxfuSb8FUG4TNSxqBnFbwBHFhCljxPzY9CbfTtX3xLN4Zy/s320/WhatsApp%20Image%202026-11-26%20at%2011.15.00%20AM.jpeg',
+                desc: 'A smart academic attendance tracking system engineered to digitize classroom roll calls, automate attendance percentage calculations, and organize student records.',
+                list: [
+                    'Streamlined daily student attendance marking and status tracking.',
+                    'Automated calculation of attendance eligibility percentages.',
+                    'Built using structured logic in Python and C programming.'
+                ],
+                stack: ['Python', 'C Programming', 'Web Interface']
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+            // 1. Typing / Rotating Hero Text Effect
+            const roles = ['Web Developer', 'CCN University Student', 'Python & C Programmer', 'Frontend Designer'];
+            const typedEl = document.getElementById('typed-role');
+            let roleIdx = 0;
+            let charIdx = 0;
+            let isDeleting = false;
+
+            function typeLoop() {
+                const currentRole = roles[roleIdx];
+                if (isDeleting) {
+                    typedEl.textContent = currentRole.substring(0, charIdx - 1);
+                    charIdx--;
+                } else {
+                    typedEl.textContent = currentRole.substring(0, charIdx + 1);
+                    charIdx++;
+                }
+
+                let speed = isDeleting ? 55 : 105;
+                if (!isDeleting && charIdx === currentRole.length) {
+                    speed = 1800;
+                    isDeleting = true;
+                } else if (isDeleting && charIdx === 0) {
+                    isDeleting = false;
+                    roleIdx = (roleIdx + 1) % roles.length;
+                    speed = 400;
+                }
+                setTimeout(typeLoop, speed);
+            }
+            typeLoop();
+
+            // 2. Parallax Background Movement on Scroll
+            const orbs = document.querySelectorAll('.parallax-orb');
+            window.addEventListener('scroll', function() {
+                const scrolled = window.scrollY;
+                orbs.forEach(function(orb) {
+                    const speed = parseFloat(orb.getAttribute('data-speed'));
+                    orb.style.transform = 'translateY(' + (scrolled * speed) + 'px)';
+                });
+            });
+
+            // 3. Scroll Reveal Intersection Observer
+            const revealObserver = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll('.reveal').forEach(function(el) {
+                revealObserver.observe(el);
+            });
+
+            // 4. Dark / Light Theme Toggle
+            const themeBtn = document.getElementById('theme-btn');
+            const themeIcon = document.getElementById('theme-icon');
+            const rootHtml = document.documentElement;
+
+            themeBtn.addEventListener('click', function() {
+                rootHtml.classList.toggle('dark');
+                const isDark = rootHtml.classList.contains('dark');
+                themeIcon.className = isDark ? 'fa-solid fa-sun text-sm' : 'fa-solid fa-moon text-sm';
+            });
+
+            // 5. Mobile Menu Toggle
+            const mobileBtn = document.getElementById('mobile-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileBtn.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+            document.querySelectorAll('.mobile-link').forEach(function(link) {
+                link.addEventListener('click', function() {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // 6. Contact Form Submission
+            document.getElementById('contact-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const senderName = document.getElementById('name').value.trim();
+                showToast('Thanks ' + senderName + '! Your message has been sent.');
+                this.reset();
+            });
+        });
+
+        // Project Modal Functions
+        function openModal(key) {
+            const item = projectsData[key];
+            if (!item) return;
+
+            document.getElementById('modal-img').src = item.img;
+            document.getElementById('modal-tag').textContent = item.tag;
+            document.getElementById('modal-title').textContent = item.title;
+            document.getElementById('modal-desc').textContent = item.desc;
+            document.getElementById('modal-list').innerHTML = item.list.map(function(li) {
+                return '<li class="flex items-start gap-2"><i class="fa-solid fa-check text-[#3a86ff] mt-1 text-xs"></i><span>' + li + '</span></li>';
+            }).join('');
+            document.getElementById('modal-stack').innerHTML = item.stack.map(function(st) {
+                return '<span class="px-3 py-1 rounded-lg text-xs font-bold bg-[#3a86ff]/15 text-[#3a86ff]">' + st + '</span>';
+            }).join('');
+
+            const modal = document.getElementById('project-modal');
+            const box = document.getElementById('project-modal-box');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(function() {
+                modal.classList.remove('opacity-0');
+                box.classList.remove('scale-95');
+            }, 15);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('project-modal');
+            const box = document.getElementById('project-modal-box');
+            modal.classList.add('opacity-0');
+            box.classList.add('scale-95');
+            setTimeout(function() {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 250);
+        }
+
+        document.getElementById('project-modal').addEventListener('click', function(e) {
+            if (e.target.id === 'project-modal') closeModal();
+        });
+
+        // Copy Utility (Iframe-safe)
+        function copyValue(val, msg) {
+            const input = document.createElement('input');
+            input.value = val;
+            document.body.appendChild(input);
+            input.select();
+            document.execCommand('copy');
+            document.body.removeChild(input);
+            showToast(msg);
+        }
+
+        // Toast Notification
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(function() {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
